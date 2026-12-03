@@ -1,0 +1,8 @@
+Table datos {
+  id integer [primary key, increment]
+  fecha date unique
+  sistolica int
+  diastolica int
+  oxigeno int
+  glucosa int
+}

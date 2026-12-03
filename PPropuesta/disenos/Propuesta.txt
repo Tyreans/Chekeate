@@ -1,0 +1,18 @@
+CHEKEATE es una plataforma donde el usuario llevara el registro de 3 metricas de salud importantes, presion arterial, nivel de azucar y nivel de oxigeno.
+Se usara de icono la imagen nombrada como icono, el cual se mostrara en el splash screen de la aplicacion. 
+El usuario inicialmente se le mostrara el onboarding conformado por los 3 paneles listados, el estado de app ya usada que indica no mostrar el onboarding se guardara en DataStore.
+La pantalla inicial mostrara la fase de datos vacios, esto lo hara haciendo una consulta a room verificando si existe un registro con la fecha de hoy, de no existir la pantalla estara en estado vacio (Visible en las pantallas realizadas).
+El boton verde siempre sera de agregar.
+De la pantalla de inicio, el usuario se puede trasladar a la vista de historial, el cual hara 3 consultas a room para obtener el avg de cada valor, en caso de no haber datos, se mostrara el icono '~' en lugar de los valores. El listado de registros se generara en base a las consultas de room (Solo fecha e id), en caso de no haber no se mostrara nada. Este listado estara en un sticky column, cada elemento se podra presionar para avanzar a la pantalla de edicion. el listado Debera estar ordenado de fecha mas reciente a fecha mas antigua
+Se poseen 2 pantallas de regihstros para facilitar la logica del navcontroller, una no reicbira parametros mientras la otra recibira el id del elemento seleccionado. Si no se envio ningun parametron el usuario entrara a la seccion de agregar, donde Debera ingresar los valores bloqueados con las siguientes reglas:
+AZUCAR (20 MIN
+    600 MAX)
+- PRESION (CAMPO 1
+    MIN 50 - MAX 300;
+    CAMPO 2
+    MIN 30 - MAX 200)
+- OXIGENO (0-100)
+Estos valores son propios de cada fila de la tabla de datos en room.
+En caso de haber enviado el id, se cargaran los datos del registro correspondiente y se inhabilita el campo de fecha. El titulo en lugar de 'NUEVO' pasara a ser la fecha del registro. El boton aceptar hara update cuando se presione.
+
+El esquema de la base de datos esta en esta misma carpeta, todos los campos sera oblligatorios (NOT NULL)

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Chekeate" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.Chekeate.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icono</item>
+        <item name="postSplashScreenTheme">@style/Theme.Chekeate</item>
+    </style>
+</resources>
